@@ -15,20 +15,19 @@ public final class FakeFpsSpoofer {
 
 	public static int applySpoof(Minecraft client) {
 		FakeFpsGenerator generator = FakeFpsHolder.getGenerator();
-		MinecraftFpsAccessor access = (MinecraftFpsAccessor) (Object) client;
 
 		if (generator == null) {
-			return access.featherfps$getRawFps();
+			return MinecraftFpsAccessor.featherfps$getRawFps();
 		}
 
-		int fieldFps = access.featherfps$getRawFps();
+		int fieldFps = MinecraftFpsAccessor.featherfps$getRawFps();
 		if (fieldFps > 0 && fieldFps < FakeFpsGenerator.MIN_FPS) {
 			lastKnownRealFps = fieldFps;
 		}
 
 		generator.update(client, lastKnownRealFps);
 		int spoofedFps = generator.getDisplayedFps();
-		access.featherfps$setRawFps(spoofedFps);
+		MinecraftFpsAccessor.featherfps$setRawFps(spoofedFps);
 		return spoofedFps;
 	}
 }

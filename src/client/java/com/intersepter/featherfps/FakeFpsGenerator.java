@@ -68,12 +68,11 @@ public final class FakeFpsGenerator {
 	}
 
 	public void update(Minecraft client) {
-		update(client, Math.max(((MinecraftFpsAccessor) (Object) client).featherfps$getRawFps(), 0));
+		update(client, Math.max(MinecraftFpsAccessor.featherfps$getRawFps(), 0));
 	}
 
 	public void update(Minecraft client, int rawRealFps) {
-		MinecraftFpsAccessor access = (MinecraftFpsAccessor) (Object) client;
-		long frameTimeNs = access.featherfps$getFrameTimeNs();
+		long frameTimeNs = MinecraftFpsAccessor.featherfps$getFrameTimeNs();
 		if (frameTimeNs == lastProcessedFrameTimeNs) {
 			return;
 		}

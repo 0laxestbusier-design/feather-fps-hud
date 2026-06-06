@@ -8,9 +8,9 @@ Pre-built jars are attached to the [latest GitHub release](https://github.com/0l
 
 | File | Minecraft versions |
 |------|-------------------|
-| `BetterF3-17.0.0-Fabric-1.21-1.21.8.jar` | 1.21 through 1.21.8 |
-| `BetterF3-17.0.0-Fabric-1.21.9-1.21.10.jar` | 1.21.9, 1.21.10 |
-| `BetterF3-17.0.0-Fabric-1.21.11.jar` | 1.21.11 |
+| `BetterF3-17.0.1-Fabric-1.21-1.21.8.jar` | 1.21 through 1.21.8 |
+| `BetterF3-17.0.1-Fabric-1.21.9-1.21.10.jar` | 1.21.9, 1.21.10 |
+| `BetterF3-17.0.1-Fabric-1.21.11.jar` | 1.21.11 |
 
 Requires **Fabric Loader** and **Fabric API** for your Minecraft version. Drop the correct jar into your `mods` folder.
 

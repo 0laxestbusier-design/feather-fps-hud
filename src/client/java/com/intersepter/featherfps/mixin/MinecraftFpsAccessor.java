@@ -8,12 +8,18 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(Minecraft.class)
 public interface MinecraftFpsAccessor {
 	@Accessor("fps")
-	int featherfps$getRawFps();
+	static int featherfps$getRawFps() {
+		throw new AssertionError();
+	}
 
 	@Accessor("fps")
 	@Mutable
-	void featherfps$setRawFps(int fps);
+	static void featherfps$setRawFps(int fps) {
+		throw new AssertionError();
+	}
 
 	@Accessor("frameTimeNs")
-	long featherfps$getFrameTimeNs();
+	static long featherfps$getFrameTimeNs() {
+		throw new AssertionError();
+	}
 }

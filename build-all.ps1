@@ -120,8 +120,9 @@ foreach ($build in $Builds) {
 		Pop-Location
 	}
 
-	$builtJar = Join-Path $ProjectRoot "build\libs\BetterF3-17.0.0.jar"
-	$outJar = Join-Path $DistRoot "BetterF3-17.0.0-Fabric-$($build.JarSuffix).jar"
+	$modVersion = (Select-String -Path $GradleProps -Pattern '^mod_version=(.+)$').Matches.Groups[1].Value
+	$builtJar = Join-Path $ProjectRoot "build\libs\BetterF3-$modVersion.jar"
+	$outJar = Join-Path $DistRoot "BetterF3-$modVersion-Fabric-$($build.JarSuffix).jar"
 	Copy-Item -Path $builtJar -Destination $outJar -Force
 	Write-Host "Output: $outJar" -ForegroundColor Green
 }
