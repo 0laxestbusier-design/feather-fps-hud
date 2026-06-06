@@ -1,6 +1,5 @@
 package com.intersepter.featherfps;
 
-import com.intersepter.featherfps.mixin.MinecraftFpsAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 
@@ -68,11 +67,11 @@ public final class FakeFpsGenerator {
 	}
 
 	public void update(Minecraft client) {
-		update(client, Math.max(MinecraftFpsAccessor.featherfps$getRawFps(), 0));
+		update(client, Math.max(MinecraftFpsAccess.getRawFps(client), 0));
 	}
 
 	public void update(Minecraft client, int rawRealFps) {
-		long frameTimeNs = MinecraftFpsAccessor.featherfps$getFrameTimeNs();
+		long frameTimeNs = MinecraftFpsAccess.getFrameTimeNs(client);
 		if (frameTimeNs == lastProcessedFrameTimeNs) {
 			return;
 		}

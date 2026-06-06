@@ -1,6 +1,5 @@
 package com.intersepter.featherfps;
 
-import com.intersepter.featherfps.mixin.MinecraftFpsAccessor;
 import net.minecraft.client.Minecraft;
 
 /**
@@ -17,17 +16,17 @@ public final class FakeFpsSpoofer {
 		FakeFpsGenerator generator = FakeFpsHolder.getGenerator();
 
 		if (generator == null) {
-			return MinecraftFpsAccessor.featherfps$getRawFps();
+			return MinecraftFpsAccess.getRawFps(client);
 		}
 
-		int fieldFps = MinecraftFpsAccessor.featherfps$getRawFps();
+		int fieldFps = MinecraftFpsAccess.getRawFps(client);
 		if (fieldFps > 0 && fieldFps < FakeFpsGenerator.MIN_FPS) {
 			lastKnownRealFps = fieldFps;
 		}
 
 		generator.update(client, lastKnownRealFps);
 		int spoofedFps = generator.getDisplayedFps();
-		MinecraftFpsAccessor.featherfps$setRawFps(spoofedFps);
+		MinecraftFpsAccess.setRawFps(client, spoofedFps);
 		return spoofedFps;
 	}
 }

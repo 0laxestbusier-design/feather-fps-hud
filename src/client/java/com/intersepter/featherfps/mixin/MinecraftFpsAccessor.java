@@ -19,7 +19,5 @@ public interface MinecraftFpsAccessor {
 	}
 
 	@Accessor("frameTimeNs")
-	static long featherfps$getFrameTimeNs() {
-		throw new AssertionError();
-	}
+	long featherfps$getFrameTimeNs();
 }
