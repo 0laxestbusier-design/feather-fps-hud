@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.intersepter.featherfps.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"MinecraftDebugAccessor",
+		"MinecraftFpsAccessor",
+		"MinecraftFpsMixin",
+		"MinecraftTickFpsMixin",
+		"GuiFpsFieldMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

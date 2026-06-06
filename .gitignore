@@ -1,0 +1,9 @@
+.gradle/
+build/
+.run/
+.idea/
+*.iml
+.build-backup/
+gradle.properties.bak
+gradle.properties.test
+*.log
